@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "author": "Adrian “Wilmer” Jaquier",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": -4.76, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -162.9,
+      "left": 13.8,
+      "attrs": { "temperature": "42.6", "humidity": "51" }
+    },
+    { "type": "wokwi-slide-switch", "id": "sw1", "top": -5.2, "left": -150.5, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:GND.2", "dht1:GND", "black", [ "h48", "v-76.8" ] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "h-67.2", "v76.8" ] ],
+    [ "esp:15", "dht1:SDA", "green", [ "h28.8", "v-192", "h-86.5" ] ],
+    [ "sw1:1", "esp:5V", "red", [ "v0" ] ],
+    [ "esp:34", "sw1:2", "green", [ "h0" ] ],
+    [ "esp:GND.2", "sw1:3", "black", [ "v-38.4", "h-105.6", "v67.2", "h-115.4" ] ]
+  ],
+  "dependencies": {}
+}

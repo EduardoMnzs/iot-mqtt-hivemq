@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="header">
+            <div class="logo">
+                <i class="fa-solid fa-microchip"></i>
+                <h1>IoT Control Panel</h1>
+            </div>
+            <div class="status-indicator">
+                <span class="pulse-dot"></span>
+                <span>System Online</span>
+            </div>
+        </header>
+
+        <main class="grid-container">
+            <div class="widget-row">
+                <div class="widget temp-widget">
+                    <div class="widget-icon">
+                        <i class="fa-solid fa-temperature-half" id="temp-icon"></i>
+                    </div>
+                    <div class="widget-info">
+                        <h3>Temperature</h3>
+                        <div class="value-container">
+                            <span class="value" id="temp-value">--</span>
+                            <span class="unit">°C</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="widget hum-widget">
+                    <div class="widget-icon">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                    <div class="widget-info">
+                        <h3>Humidity</h3>
+                        <div class="value-container">
+                            <span class="value" id="hum-value">--</span>
+                            <span class="unit">%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="widget switch-widget" id="switch-card">
+                    <div class="widget-icon">
+                        <i class="fa-solid fa-lightbulb" id="light-icon"></i>
+                    </div>
+                    <div class="widget-info">
+                        <h3>Main Switch</h3>
+                        <div class="status-container">
+                            <span class="status-text" id="switch-status">OFF</span>
+                            <label class="toggle">
+                                <input type="checkbox" id="switch-toggle" disabled>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="logs-section">
+                <div class="logs-header">
+                    <h2><i class="fa-solid fa-terminal"></i> Live Data Feed (MQTT Simulator)</h2>
+                    <span class="device-label" id="device-id">Device: --</span>
+                </div>
+                <div class="logs-container" id="logs-container">
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
